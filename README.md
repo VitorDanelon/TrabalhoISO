@@ -22,6 +22,12 @@ python3 dispatcher.py exemplos/processes.txt exemplos/files.txt exemplos/string.
 | `arquivos.py` | Sistema de arquivos |
 | `entrada.py` | Leitura dos arquivos de entrada |
 
-## Integrantes
-- [NOME 1]
-- [NOME 2]
+## Exemplos
+| Arquivos | O que testa |
+|---|---|
+| `processes.txt`, `files.txt`, `string.txt` | Exemplo do PDF (P0 = 7 e P1 = 15 faltas) |
+| `processes_usuarios.txt`, `string_usuarios.txt` | Preempção, quantum e aging |
+| `processes_disputa.txt`, `files_disputa.txt`, `string_disputa.txt` | Disputa de recursos e memória, rejeição e permissões de arquivo |
+
+## Integrante
+- [NOME]
