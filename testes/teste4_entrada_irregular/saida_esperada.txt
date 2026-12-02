@@ -1,0 +1,101 @@
+dispatcher =>
+    PID: 0
+    frames: 3
+    priority: 3
+    time: 2
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 0 =>
+P0 STARTED
+P0 instruction 1
+
+dispatcher =>
+    PID: 1
+    frames: 2
+    priority: 1
+    time: 3
+    printers: 1
+    scanners: 0
+    modems: 1
+    drives: 1
+
+process 1 =>
+P1 STARTED
+P1 instruction 1
+
+dispatcher =>
+    PID: 2
+    frames: 2
+    priority: 0
+    time: 0
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 2 =>
+P2 STARTED
+P2 return SIGINT
+
+process 1 =>
+P1 instruction 2
+P1 instruction 3
+P1 return SIGINT
+
+process 0 =>
+P0 instruction 2
+P0 return SIGINT
+
+dispatcher =>
+    PID: 3
+    frames: 12
+    priority: 2
+    time: 2
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 3 =>
+P3 STARTED
+P3 instruction 1
+P3 instruction 2
+P3 return SIGINT
+
+
+Sistema de arquivos =>
+Operação 1 => Sucesso
+O processo 1 criou o arquivo C (blocos 1 e 2).
+
+Operação 2 => Falha
+O processo 0 não pode criar o arquivo A (já existe).
+
+Operação 3 => Sucesso
+O processo 3 criou o arquivo D (bloco 5).
+
+Operação 4 => Falha
+O processo 1 não pode deletar o arquivo D (sem permissão).
+
+Operação 5 => Sucesso
+O processo 2 deletou o arquivo D.
+
+Operação 6 => Falha
+O processo 9 não existe.
+
+Operação 7 => Sucesso
+O processo 1 deletou o arquivo C.
+
+Operação 8 => Falha
+O processo 0 não pode deletar o arquivo Z porque ele não existe.
+
+Mapa de ocupação do disco:
+A 0 0 B B 0
+
+Número de Faltas de Páginas por processo:
+P0 = 5 faltas de páginas
+P1 = 2 faltas de páginas
+P2 = 0 faltas de páginas
+P3 = 0 faltas de páginas

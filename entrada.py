@@ -1,15 +1,18 @@
 # Leitura dos tres arquivos de entrada
 
+import re
+
 from processo import Processo, MAIOR_PRIORIDADE_USUARIO, MENOR_PRIORIDADE_USUARIO, PRIORIDADE_TEMPO_REAL
 
 
 def ler_linhas(caminho):
-    with open(caminho, encoding="utf-8") as arquivo:
+    with open(caminho, encoding="utf-8-sig") as arquivo:
         return [linha.strip() for linha in arquivo if linha.strip()]
 
 
 def separar_campos(linha):
-    return [campo.strip() for campo in linha.split(",")]
+    # aceita virgula e/ou espaco como separador e ignora virgula sobrando no fim
+    return [campo for campo in re.split(r"[,\s]+", linha) if campo]
 
 
 def ler_referencias(caminho):
@@ -26,8 +29,10 @@ def ajustar_prioridade(prioridade):
 def ler_processos(caminho, referencias):
     processos = []
     for pid, linha in enumerate(ler_linhas(caminho)):
-        inicio, prioridade, tempo_cpu, working_set, impressora, scanner, modem, sata = \
-            [int(campo) for campo in separar_campos(linha)]
+        campos = [int(campo) for campo in separar_campos(linha)]
+        if len(campos) != 8:
+            raise ValueError(f"a linha do processo {pid} em {caminho} deveria ter 8 campos")
+        inicio, prioridade, tempo_cpu, working_set, impressora, scanner, modem, sata = campos
         referencias_do_processo = referencias[pid] if pid < len(referencias) else []
         processos.append(Processo(pid, inicio, ajustar_prioridade(prioridade), tempo_cpu, working_set,
                                   impressora, scanner, modem, sata, referencias_do_processo))

@@ -14,7 +14,7 @@ class SistemaArquivos:
             self.donos[nome] = None
 
     def gravar(self, nome, primeiro_bloco, tamanho):
-        for bloco in range(primeiro_bloco, primeiro_bloco + tamanho):
+        for bloco in range(primeiro_bloco, min(primeiro_bloco + tamanho, len(self.disco))):
             self.disco[bloco] = nome
 
     def first_fit(self, tamanho):

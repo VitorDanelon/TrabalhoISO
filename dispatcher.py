@@ -105,14 +105,18 @@ class Despachante:
 
 
 def main():
-    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stdout.reconfigure(encoding="utf-8", newline="\n")
     if len(sys.argv) != 4:
         print("Uso: python3 dispatcher.py processes.txt files.txt string.txt")
         sys.exit(1)
 
     caminho_processos, caminho_arquivos, caminho_referencias = sys.argv[1:]
-    processos = ler_processos(caminho_processos, ler_referencias(caminho_referencias))
-    total_blocos, segmentos, operacoes = ler_sistema_arquivos(caminho_arquivos)
+    try:
+        processos = ler_processos(caminho_processos, ler_referencias(caminho_referencias))
+        total_blocos, segmentos, operacoes = ler_sistema_arquivos(caminho_arquivos)
+    except (OSError, ValueError, IndexError) as erro:
+        print(f"Erro ao ler os arquivos de entrada: {erro}")
+        sys.exit(1)
 
     despachante = Despachante(processos)
     despachante.executar()

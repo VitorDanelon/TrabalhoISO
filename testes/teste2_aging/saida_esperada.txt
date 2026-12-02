@@ -1,0 +1,121 @@
+dispatcher =>
+    PID: 1
+    frames: 2
+    priority: 1
+    time: 3
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 1 =>
+P1 STARTED
+P1 instruction 1
+
+dispatcher =>
+    PID: 2
+    frames: 2
+    priority: 0
+    time: 2
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 2 =>
+P2 STARTED
+P2 instruction 1
+P2 instruction 2
+P2 return SIGINT
+
+process 1 =>
+P1 instruction 2
+P1 instruction 3
+P1 return SIGINT
+
+dispatcher =>
+    PID: 3
+    frames: 2
+    priority: 2
+    time: 15
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 3 =>
+P3 STARTED
+P3 instruction 1
+P3 instruction 2
+P3 instruction 3
+P3 instruction 4
+P3 instruction 5
+
+dispatcher =>
+    PID: 0
+    frames: 3
+    priority: 2
+    time: 4
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 0 =>
+P0 STARTED
+P0 instruction 1
+
+process 3 =>
+P3 instruction 6
+
+process 0 =>
+P0 instruction 2
+
+process 3 =>
+P3 instruction 7
+
+process 0 =>
+P0 instruction 3
+
+process 3 =>
+P3 instruction 8
+
+process 0 =>
+P0 instruction 4
+P0 return SIGINT
+
+process 3 =>
+P3 instruction 9
+P3 instruction 10
+P3 instruction 11
+P3 instruction 12
+P3 instruction 13
+P3 instruction 14
+P3 instruction 15
+P3 return SIGINT
+
+
+Sistema de arquivos =>
+Operação 1 => Falha
+O processo 0 não pode criar o arquivo A (falta de espaço).
+
+Operação 2 => Falha
+O processo 0 não pode deletar o arquivo X (sem permissão).
+
+Operação 3 => Sucesso
+O processo 2 criou o arquivo B (blocos 8 e 9).
+
+Operação 4 => Falha
+O processo 0 não pode criar o arquivo D (falta de espaço).
+
+Operação 5 => Falha
+O processo 1 não pode criar o arquivo E (falta de espaço).
+
+Mapa de ocupação do disco:
+X X 0 Y 0 Z Z Z B B
+
+Número de Faltas de Páginas por processo:
+P0 = 2 faltas de páginas
+P1 = 1 faltas de páginas
+P2 = 0 faltas de páginas
+P3 = 5 faltas de páginas

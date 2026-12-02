@@ -1,0 +1,113 @@
+dispatcher => P5 rejeitado (working set maior que a memoria)
+
+dispatcher =>
+    PID: 0
+    frames: 2
+    priority: 1
+    time: 2
+    printers: 0
+    scanners: 1
+    modems: 0
+    drives: 0
+
+process 0 =>
+P0 STARTED
+P0 instruction 1
+
+dispatcher =>
+    PID: 4
+    frames: 3
+    priority: 0
+    time: 1
+    printers: 1
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 4 =>
+P4 STARTED
+P4 instruction 1
+P4 return SIGINT
+
+process 0 =>
+P0 instruction 2
+P0 return SIGINT
+
+dispatcher =>
+    PID: 1
+    frames: 2
+    priority: 1
+    time: 2
+    printers: 1
+    scanners: 1
+    modems: 0
+    drives: 0
+
+process 1 =>
+P1 STARTED
+P1 instruction 1
+P1 instruction 2
+P1 return SIGINT
+
+dispatcher =>
+    PID: 2
+    frames: 8
+    priority: 2
+    time: 2
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 2 =>
+P2 STARTED
+P2 instruction 1
+P2 instruction 2
+P2 return SIGINT
+
+dispatcher =>
+    PID: 3
+    frames: 8
+    priority: 2
+    time: 2
+    printers: 0
+    scanners: 0
+    modems: 1
+    drives: 0
+
+process 3 =>
+P3 STARTED
+P3 instruction 1
+P3 instruction 2
+P3 return SIGINT
+
+
+Sistema de arquivos =>
+Operação 1 => Falha
+O processo 2 não pode deletar o arquivo X (sem permissão).
+
+Operação 2 => Sucesso
+O processo 4 deletou o arquivo X.
+
+Operação 3 => Sucesso
+O processo 2 criou o arquivo F (blocos 0, 1 e 2).
+
+Operação 4 => Falha
+O processo 3 não pode deletar o arquivo F (sem permissão).
+
+Operação 5 => Sucesso
+O processo 2 deletou o arquivo F.
+
+Operação 6 => Falha
+O processo 0 não pode criar o arquivo G (falta de espaço).
+
+Mapa de ocupação do disco:
+0 0 0 0 0 0 0 0
+
+Número de Faltas de Páginas por processo:
+P0 = 2 faltas de páginas
+P1 = 1 faltas de páginas
+P2 = 3 faltas de páginas
+P3 = 2 faltas de páginas
+P4 = 0 faltas de páginas
+P5 = 0 faltas de páginas
